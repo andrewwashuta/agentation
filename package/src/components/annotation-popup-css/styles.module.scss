@@ -574,3 +574,45 @@
     .sharedActions, .headerToggle .chevron { transition: opacity 100ms ease-out; transition-delay: 0ms; }
   }
 }
+
+.imageTools {
+  margin: 4px 0 8px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  color: #aaa;
+}
+.imageTools > button, .attachment button, .attachment a {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 4px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+.imageTools > button:hover, .attachment button:hover { text-decoration: underline; }
+.light .imageTools { color: #555; }
+.attachment {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+.attachment img {
+  width: 42px;
+  height: 32px;
+  object-fit: contain;
+  border-radius: 4px;
+  background: rgba(128, 128, 128, 0.15);
+}
+.attachment span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.attachment small { flex-basis: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .attachment { animation: attachImage 160ms ease-out both; }
+  @keyframes attachImage { from { opacity: 0; transform: translateY(-5px); } }
+}
